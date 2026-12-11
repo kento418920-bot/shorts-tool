@@ -1,0 +1,61 @@
+# shorts_tool の設定
+
+paths:
+  # 途中のファイルと出力（動画は大きいので OneDrive の外に置く）
+  work_dir: ~/Videos/shorts_tool/work
+  output_dir: ~/Videos/shorts_tool/output
+  ffmpeg: ""     # 空なら自動で探す
+  ffprobe: ""
+
+clips:
+  count: 5       # 生成本数（--clips で上書き）
+  min_sec: 20    # 1 本の最短秒数（--min）
+  max_sec: 60    # 1 本の最長秒数（--max）
+  subtitle: true # 字幕（--subtitle / --no-subtitle）
+
+transcribe:
+  model: large-v3
+  device: cpu
+  compute_type: int8
+  cpu_threads: 0         # 0 = 自動（論理コア数の半分）
+  language: ja
+  beam_size: 5
+  vad_filter: true       # 無音での誤認識を防ぐ
+  min_silence_ms: 500
+
+highlight:
+  # claude_code: サブスク契約の Claude Code（claude -p）を使う。利用枠から消費、追加の請求なし
+  # api: Anthropic API（.env の ANTHROPIC_API_KEY）※未実装
+  backend: claude_code
+  claude_path: ""        # 空なら自動で探す
+  # 空だとプランの既定（1M コンテキスト版）になり、Pro では「追加の利用クレジットが必要」で失敗する
+  model: sonnet          # sonnet / opus / haiku
+  thinking: false        # true だと考えてから選ぶ（1 回数分・利用枠を多く使う）。false なら数十秒
+  prompt_file: prompts/highlight_ja.txt
+  chunk_minutes: 10      # この長さごとに分けて送る
+  overlap_minutes: 1     # 分けるときの重なり
+  max_attempts: 3        # 失敗・条件違反のときの再要求の上限
+  timeout_sec: 600
+  duration_tolerance_sec: 3   # 長さの条件（min〜max）の許容誤差
+
+cut:
+  encoder: auto          # auto（Intel QSV → x264）/ qsv / x264
+
+reframe:
+  layout: auto           # auto（人数で自動判定） / single（1 人を切り取り） / split（上下分割） / blur（ぼかし背景）
+
+subtitle:
+  # main.py の字幕工程。Claude の設定は下の subs: を共通で使う
+  style: pop             # pop / variety / mincho / clean（captions/styles/）
+  position: auto         # auto（縦型化の判定に合わせる） / center / lower / upper / 数字
+  polish: true           # Claude で校正し、タイトルも作る
+  context: ""            # 動画のヒント（番組名・人名など）。--context で上書き
+
+subs:
+  # 字幕ツール（subs.py）の、Claude による下書きの校正
+  polish: true           # make で下書きを作るときに校正する（--no-polish で止める）
+  claude_path: ""
+  model: sonnet          # 空にしないこと（highlight の model の説明を参照）
+  thinking: false        # true にすると考えてから答える（数分かかる。false なら 10〜30 秒）
+  timeout_sec: 300
+  max_attempts: 2

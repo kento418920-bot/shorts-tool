@@ -1,0 +1,14 @@
+description: 白文字＋黒ふち＋ピンクの外ふち。強調は黄色。ポンと出る（ショート動画の定番）
+font_file: MPLUS1p-Black.ttf
+size: 104
+color: "#FFFFFF"
+emphasis_color: "#FFE600"
+outline_color: "#000000"
+outline: 8
+outer_color: "#FF2D78"
+outer: 20
+line_chars: 9
+title_size: 78
+title_color: "#FFFFFF"
+title_emphasis_color: "#FFE600"
+title_box_color: "#FF2D78"

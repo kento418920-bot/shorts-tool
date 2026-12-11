@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+# 動画と途中ファイル（通常は ~/Videos/shorts_tool に置かれる）
+*.mp4
+*.mov
+*.mkv
+*.wav
+work/
+output/

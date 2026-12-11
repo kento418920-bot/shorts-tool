@@ -1,0 +1,14 @@
+description: 白文字＋黒ふち＋影。控えめで読みやすい
+font_file: MPLUS1p-Black.ttf
+size: 84
+color: "#FFFFFF"
+emphasis_color: "#FFE600"
+outline_color: "#000000"
+outline: 6
+shadow: 5
+line_chars: 11
+pop: false
+title_size: 70
+title_color: "#FFFFFF"
+title_emphasis_color: "#FFE600"
+title_box_color: "#000000B4"

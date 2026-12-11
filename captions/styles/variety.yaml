@@ -1,0 +1,14 @@
+description: 黄色文字＋黒ふち＋白の外ふち。強調は赤。バラエティ番組風
+font_file: MPLUS1p-Black.ttf
+size: 104
+color: "#FFE600"
+emphasis_color: "#FF3B30"
+outline_color: "#000000"
+outline: 9
+outer_color: "#FFFFFF"
+outer: 20
+line_chars: 9
+title_size: 78
+title_color: "#000000"
+title_emphasis_color: "#E00000"
+title_box_color: "#FFE600"

@@ -1,0 +1,14 @@
+description: 太い明朝体の白文字＋黒ふち＋赤の外ふち。強調は黄色。語り・ドキュメンタリー風
+font_file: ZenOldMincho-Black.ttf
+size: 100
+color: "#FFFFFF"
+emphasis_color: "#FFE600"
+outline_color: "#000000"
+outline: 7
+outer_color: "#C8102E"
+outer: 18
+line_chars: 9
+title_size: 76
+title_color: "#FFFFFF"
+title_emphasis_color: "#FFE600"
+title_box_color: "#C8102E"
