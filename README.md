@@ -38,7 +38,7 @@ winget install Python.Python.3.11
 ### 2. このリポジトリを取ってくる
 
 ```powershell
-git clone https://github.com/<オーナー>/shorts-tool.git
+git clone https://github.com/kento418920-bot/shorts-tool.git
 ```
 
 動画や途中のファイルは `~/Videos/shorts_tool/` に置かれます（`config.yaml` で変えられる）。
